@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: samvedita-taskflow
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: HTTPS_ONLY
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
