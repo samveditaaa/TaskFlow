@@ -58,3 +58,15 @@ Do not commit `.env`, database files, or user credentials.
 
 ## Author
 **Samvedita Soumya** — [GitHub](https://github.com/samveditaaa).
+
+## Free live demo on Render
+
+1. Sign in to [Render](https://dashboard.render.com/) and connect your GitHub account.
+2. Choose **New → Blueprint**, select `samveditaaa/TaskFlow`, and approve the `render.yaml` configuration.
+3. Wait for the deployment to complete. The service will receive an `onrender.com` URL. Open it and create a demo account to verify registration, projects and tasks.
+
+The Blueprint sets a random session secret and enforces secure session cookies over HTTPS. Do not commit secrets into this repository.
+
+**Important:** Render's free web services have an **ephemeral filesystem**. The default SQLite database is therefore temporary and account/task data will be lost when the instance spins down, restarts, or redeploys. This is a portfolio demo only; use persistent disk or a managed database before hosting real user data.
+
+If the Blueprint flow is unavailable, create a **Web Service** from this repository with Python runtime, build command `pip install -r requirements.txt`, start command `gunicorn --bind 0.0.0.0:$PORT app:app`, free plan, and environment variables `SECRET_KEY` (strong random value), `HTTPS_ONLY=1`.
